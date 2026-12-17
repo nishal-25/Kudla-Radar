@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="Find Mangalore's coastal favourites, café corners and places to stay — from local legends to little-known gems.">
+  <title>Kudla Radar — A local guide to good places</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="kudla radar home"><span class="brand-mark">KR.</span><span class="brand-name">Kudla<span>Radar</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#discover">Discover</a>
+      <a href="#local-picks">Local picks</a>
+      <a href="#places">Places to stay</a>
+    </nav>
+    <button class="header-action" id="surpriseBtn" type="button"><span aria-hidden="true">✳</span> Surprise me</button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" role="img" aria-label="Evening surf along a tropical coastline"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR LITTLE LOCAL GUIDE · MANGALURU</div>
+        <h1 id="hero-title">Good places.<br><em>Great stories.</em></h1>
+        <p>From the first neer dosa of the day to a sunset by the sea — find your kind of Mangalore.</p>
+        <a href="#discover" class="hero-link">Find your next favourite <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-note"><span class="hero-note-line"></span><span>THE COAST HAS<br>A TABLE FOR YOU</span></div>
+      <div class="hero-index">12° 52′ N&nbsp;&nbsp; 74° 50′ E</div>
+    </section>
+
+    <div class="ticker" aria-label="Local food highlights"><div class="ticker-track"><span>NEER DOSA</span><b>✳</b><span>FISH GHEE ROAST</span><b>✳</b><span>FILTER COFFEE</span><b>✳</b><span>COASTAL SUNSETS</span><b>✳</b><span>NEER DOSA</span><b>✳</b><span>FISH GHEE ROAST</span><b>✳</b><span>FILTER COFFEE</span><b>✳</b><span>COASTAL SUNSETS</span><b>✳</b></div></div>
+
+    <section class="discovery-section" id="discover">
+      <div class="section-kicker">THE MANGALORE EDIT <span>01 / FIND A TABLE</span></div>
+      <div class="intro-row">
+        <div><h2>Where to, <em>today?</em></h2><p class="section-lede">A city-sized appetite, one good find at a time.</p></div>
+        <div class="intro-aside"><span class="aside-star">✳</span><span>Handpicked for a<br>taste of the coast</span></div>
+      </div>
+
+      <div class="search-row">
+        <label class="search-box" for="searchInput"><span class="search-icon" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search a place, dish or neighbourhood..." autocomplete="off"><kbd>⌘ K</kbd></label>
+        <button id="mapToggle" class="map-toggle" type="button" aria-pressed="true"><span aria-hidden="true">⌖</span> Map view <span class="map-toggle-dot"></span></button>
+      </div>
+
+      <div class="category-row" id="categoryFilters" role="group" aria-label="Filter by place type">
+        <button class="category-pill selected" data-category="All" type="button">Everything <span>29</span></button>
+        <button class="category-pill" data-category="Restaurant" type="button"><span class="pill-icon">↗</span> Restaurants</button>
+        <button class="category-pill" data-category="Cafe" type="button"><span class="pill-icon">☕</span> Cafés</button>
+        <button class="category-pill" data-category="Hotel" type="button"><span class="pill-icon">⌂</span> Hotels & stays</button>
+      </div>
+
+      <div class="filter-row">
+        <span class="filter-label">NARROW IT DOWN</span>
+        <label class="select-wrap"><span class="sr-only">Cuisine</span><select id="cuisineFilter"><option value="">All cuisines</option></select><span class="select-chevron">⌄</span></label>
+        <label class="select-wrap"><span class="sr-only">Neighbourhood</span><select id="areaFilter"><option value="">Any neighbourhood</option></select><span class="select-chevron">⌄</span></label>
+        <label class="select-wrap"><span class="sr-only">Price range</span><select id="priceFilter"><option value="">Any budget</option><option value="budget">Easy on the wallet · under ₹500</option><option value="mid">A little treat · ₹500–₹1,500</option><option value="premium">Make a night of it · ₹1,500+</option></select><span class="select-chevron">⌄</span></label>
+        <button id="resetFilters" class="reset-filter" type="button">Clear all</button>
+      </div>
+      <br><br>
+      <div class="content-layout">
+        <div class="results-column">
+          <div class="results-heading" id="local-picks"><div><span class="section-overline">GOOD FOOD, GOOD FINDS</span><h3 id="resultsTitle">A few local favourites <span class="heading-star">✳</span></h3></div><div class="result-meta"><span id="resultCount">16 places</span><span class="meta-divider">/</span><span>CURATED STARTER LIST</span></div></div>
+          <div class="editorial-feature" id="featureSlot"></div>
+          <div class="card-grid" id="placesGrid" aria-live="polite"></div>
+          <div class="empty-state" id="emptyState" hidden><span>☁</span><h3>No tables found just yet.</h3><p>Try a different dish, neighbourhood or filter.</p><button id="emptyReset" type="button">Show me everything</button></div>
+          <div class="load-more-row"><span class="load-line"></span><span>GOOD FINDS ARE BETTER SHARED</span><span class="load-line"></span></div>
+        </div>
+
+        <aside class="map-column" id="mapColumn" aria-label="Selected place map preview">
+          <div class="map-sticky">
+            <div class="map-card-head"><div><span class="section-overline">AROUND TOWN</span><h3>Take a <em>look.</em></h3></div><button id="mapClose" type="button" class="map-close" aria-label="Hide map preview">×</button></div>
+            <div class="map-frame-wrap"><iframe id="mapFrame" title="Approximate map preview for selected Mangalore place" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="map-label"><span class="map-pin">✳</span><span><b id="mapPlaceName">Machali</b><small id="mapPlaceArea">Kodialbail · Mangaluru</small></span></div><span class="map-approx">NEIGHBOURHOOD PREVIEW</span></div>
+            <div class="map-card-foot"><div class="map-foot-copy"><span class="pin-mini">⌖</span><span id="mapFootArea">Kodialbail, Mangaluru</span></div><a id="directionsLink" href="https://www.openstreetmap.org/search?query=Machali%20Mangalore" target="_blank" rel="noopener noreferrer">Explore map <span>↗</span></a></div>
+            <div class="map-local-note"><span>✳</span><span>The pin shows an approximate neighbourhood centre, not a verified door-to-door address.</span></div>
+            <div class="map-coastline" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="stay-strip" id="places"><div class="stay-stamp">A SOFT<br>PLACE TO<br>LAND <span>✳</span></div><div><span class="section-overline">STAY A LITTLE LONGER</span><h2>Make the coast <em>your own.</em></h2><p>Find a city stay, a slow morning and one more plate of ghee roast.</p></div><button id="stayFilterBtn" type="button">See places to stay <span>↗</span></button></section>
+
+    <section class="closing-note"><span class="closing-star">✳</span><p>“A good meal is a map<br>of the place it came from.”</p><span class="closing-byline">A kudla radar NOTE</span></section>
+  </main>
+
+  <footer class="site-footer"><a class="footer-brand" href="#top">kr. kudla radar</a><span>Made for curious appetites, by the coast.</span><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>
+
+  <dialog id="placeDialog" class="place-dialog" aria-labelledby="dialogName"><button class="dialog-close" id="dialogClose" aria-label="Close place details" type="button">×</button><div id="dialogContent"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
